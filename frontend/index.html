@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Helpdesk Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>🎧 IT Helpdesk</h2>
+
+        <ul>
+            <li class="active" data-page="dashboardPage">🏠 Dashboard</li>
+            <li data-page="dashboardPage" data-scroll="ticketForm">🎫 Raise Ticket</li>
+            <li data-page="myTicketsPage">📋 My Tickets</li>
+            <li data-page="aiPage">🤖 AI Assistant</li>
+            <li data-page="settingsPage">⚙️ Settings</li>
+        </ul>
+
+        <div class="sidebar-bottom">
+            <p>IT Support System</p>
+            <small>Version 1.0</small>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboardPage" class="page active">
+
+            <header>
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to IT Helpdesk Assistant!</p>
+                </div>
+
+                <div class="profile">👤 User</div>
+            </header>
+
+            <section class="stats">
+
+                <div class="card">
+                    <h3>Total Tickets</h3>
+                    <h2 id="totalTickets">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Open Tickets</h3>
+                    <h2 id="openTickets">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>In Progress</h3>
+                    <h2 id="progressTickets">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Resolved</h3>
+                    <h2 id="resolvedTickets">0</h2>
+                </div>
+
+            </section>
+
+            <section class="ticket-section" id="ticketFormSection">
+
+                <h2>Raise a New Ticket</h2>
+
+                <form id="ticketForm">
+
+                    <label>Issue Title</label>
+                    <input type="text" id="title"
+                        placeholder="Enter your problem" required>
+
+                    <label>Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option>Hardware</option>
+                        <option>Software</option>
+                        <option>Network</option>
+                        <option>Login Issue</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label>Priority</label>
+                    <select id="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+
+                    <label>Description</label>
+                    <textarea id="description"
+                        placeholder="Describe your technical issue"
+                        required></textarea>
+
+                    <button type="submit">Submit Ticket</button>
+
+                </form>
+
+            </section>
+
+        </section>
+
+
+        <!-- MY TICKETS PAGE -->
+        <section id="myTicketsPage" class="page">
+
+            <header>
+                <div>
+                    <h1>My Tickets</h1>
+                    <p>View and manage your support tickets.</p>
+                </div>
+            </header>
+
+            <section class="ticket-list">
+
+                <h2>All Tickets</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Issue</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ticketTable">
+                        <tr>
+                            <td colspan="5">Loading tickets...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </section>
+
+
+        <!-- AI ASSISTANT PAGE -->
+        <section id="aiPage" class="page">
+
+            <header>
+                <div>
+                    <h1>AI Assistant</h1>
+                    <p>Intelligent IT troubleshooting support.</p>
+                </div>
+            </header>
+
+            <section class="ai-section">
+
+                <h2>🤖 AI Troubleshooting Assistant</h2>
+
+                <p>
+                    Hello! I am your AI Helpdesk Assistant.
+                    Ask me anything about your IT problems.
+                </p>
+
+                <div id="chatMessages" class="chat-messages">
+                    <div class="bot-message">
+                        👋 Hello! How can I help you today?
+                        <br><br>
+                        You can ask me about:
+                        <br>
+                        • Laptop problems
+                        <br>
+                        • Wi-Fi connection
+                        <br>
+                        • Software installation
+                        <br>
+                        • Printer issues
+                        <br>
+                        • Login problems
+                    </div>
+                </div>
+
+                <form id="chatForm" class="chat-input-area">
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Type your IT problem here..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="sendButton">
+                        Send ➤
+                    </button>
+
+                </form>
+
+                <p id="chatStatus"></p>
+
+            </section>
+
+        </section>
+
+
+        <!-- SETTINGS PAGE -->
+        <section id="settingsPage" class="page">
+
+            <header>
+                <div>
+                    <h1>Settings</h1>
+                    <p>IT Helpdesk application settings.</p>
+                </div>
+            </header>
+
+            <section class="ticket-section">
+                <h2>Application Information</h2>
+                <p>Application: IT Helpdesk Assistant</p>
+                <p>Version: 1.0</p>
+                <p>Backend: Flask</p>
+                <p>Frontend: HTML, CSS, JavaScript</p>
+                <p>AI Integration: Google Gemini</p>
+            </section>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
